@@ -1,6 +1,6 @@
 # 🏗️ Northwind Data Warehouse — dbt + Snowflake
 
-A production-style data warehouse built on the [Northwind](https://github.com/jpwhite3/northwind-SQLite3) database using **dbt Core** and **Snowflake**, following the **Medallion Architecture** (Bronze → Silver → Gold) and **Kimball dimensional modeling** principles.
+A production-style data warehouse built on the Northwind database using **dbt Core** and **Snowflake**, following the **Medallion Architecture** (Bronze → Silver → Gold) and **Kimball dimensional modeling** principles.
 
 Orchestrated with **Apache Airflow** running in Docker.
 
