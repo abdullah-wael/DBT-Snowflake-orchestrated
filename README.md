@@ -73,16 +73,8 @@ erDiagram
         int supplier_id
         string company
     }
-    dim_order_status {
-        string order_status_key PK
-        int order_status_id
-        string order_status_name
-    }
-    dim_order_details_status {
-        string order_details_status_key PK
-        int order_details_status_id
-        string order_details_status_name
-    }
+   
+
     dim_purchase_order_status {
         string purchase_order_status_key PK
         int purchase_order_status_id
