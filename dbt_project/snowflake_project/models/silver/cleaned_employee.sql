@@ -1,0 +1,20 @@
+select 
+ID as employee_id,
+COALESCE(TRIM(COMPANY), 'Unknown') as company_name,
+COALESCE(TRIM(LAST_NAME), 'Unknown') as last_name,
+COALESCE(TRIM(FIRST_NAME), 'Unknown') as first_name,
+COALESCE(TRIM(EMAIL_ADDRESS), 'Unknown') as email_address,
+COALESCE(TRIM(JOB_TITLE), 'Unknown') as job_title,
+COALESCE(TRIM(BUSINESS_PHONE), 'Unknown') as business_phone,
+COALESCE(TRIM(HOME_PHONE), 'Unknown') as home_phone,
+COALESCE(TRIM(MOBILE_PHONE), 'Unknown') as mobile_phone,
+COALESCE(TRIM(FAX_NUMBER), 'Unknown') as fax_number,
+COALESCE(TRIM(ADDRESS), 'Unknown') as address,
+COALESCE(TRIM(CITY), 'Unknown') as city,
+COALESCE(TRIM(STATE_PROVINCE), 'Unknown') as state_province,
+COALESCE(TRIM(ZIP_POSTAL_CODE), 'Unknown') as zip_postal_code,
+COALESCE(TRIM(COUNTRY_REGION), 'Unknown') as country_region,
+COALESCE(TRIM(WEB_PAGE), 'Unknown') as web_page,
+COALESCE(TRIM(NOTES), 'Unknown') as notes,
+COALESCE(TRIM(ATTACHMENTS), 'Unknown') as attachments        
+from {{ ref('stg_employees') }}

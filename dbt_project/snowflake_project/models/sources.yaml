@@ -1,0 +1,403 @@
+version: 2
+
+sources:
+  - name: raw_data
+    database: project_data
+    schema: raw
+
+    tables:
+
+      - name: customers
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: first_name
+            tests: [not_null]
+          - name: last_name
+            tests: [not_null]
+          - name: email_address
+          - name: company
+            tests: [not_null]
+          - name: job_title
+            tests: [not_null]
+          - name: business_phone
+            tests: [not_null]
+          - name: home_phone
+          - name: mobile_phone
+          - name: fax_number
+          - name: address
+            tests: [not_null]
+          - name: city
+            tests: [not_null]
+          - name: state_province
+            tests: [not_null]
+          - name: zip_postal_code
+            tests: [not_null]
+          - name: country_region
+            tests: [not_null]
+          - name: web_page
+          - name: notes
+          - name: attachments
+
+      - name: employees
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: first_name
+            tests: [not_null]
+          - name: last_name
+            tests: [not_null]
+          - name: email_address
+            tests: [not_null]
+          - name: company
+            tests: [not_null]
+          - name: job_title
+            tests: [not_null]
+          - name: business_phone
+            tests: [not_null]
+          - name: home_phone
+          - name: mobile_phone
+          - name: fax_number
+          - name: address
+            tests: [not_null]
+          - name: city
+            tests: [not_null]
+          - name: state_province
+            tests: [not_null]
+          - name: zip_postal_code
+            tests: [not_null]
+          - name: country_region
+            tests: [not_null]
+          - name: web_page
+          - name: notes
+          - name: attachments
+
+      - name: employee_privileges
+        columns:
+          - name: employee_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'employees')
+                    field: id
+          - name: privilege_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'privilege')
+                    field: id
+
+      - name: privilege
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: privilege_name
+            tests: [not_null]
+
+      - name: orders
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: employee_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'employees')
+                    field: id
+          - name: customer_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'customers')
+                    field: id
+          - name: order_date
+            tests: [not_null]
+          - name: shipped_date
+          - name: shipper_id
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'shippers')
+                    field: id
+                  config:
+                    where: "shipper_id IS NOT NULL"
+          - name: ship_name
+            tests: [not_null]
+          - name: ship_address
+            tests: [not_null]
+          - name: ship_city
+            tests: [not_null]
+          - name: ship_state_province
+            tests: [not_null]
+          - name: shipping_fee
+            tests: [not_null]
+          - name: taxes
+            tests: [not_null]
+          - name: payment_type
+            
+          - name: paid_date
+          - name: status_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'orders_status')
+                    field: id
+          - name: notes
+          - name: tax_rate
+            tests: [not_null]
+          - name: tax_status_id
+
+      - name: orders_status
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: status_name
+            tests: [not_null]
+
+      - name: orders_tax_status
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: tax_status_name
+            tests: [not_null]
+
+      - name: inventory_transactions
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: transaction_type
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'inventory_transaction_types')
+                    field: id
+          - name: transaction_created_date
+            tests: [not_null]
+          - name: transaction_modified_date
+            tests: [not_null]
+          - name: product_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'products')
+                    field: id
+          - name: quantity
+            tests: [not_null]
+          - name: purchase_order_id
+          - name: customer_order_id
+          - name: comments
+
+      - name: inventory_transaction_types
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: type_name
+            tests: [not_null]
+
+      - name: invoices
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: order_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'orders')
+                    field: id
+          - name: invoice_date
+            tests: [not_null]
+          - name: due_date
+          - name: tax
+            tests: [not_null]
+          - name: shipping
+            tests: [not_null]
+          - name: amount_due
+            tests: [not_null]
+
+      - name: order_details
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: order_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'orders')
+                    field: id
+          - name: product_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'products')
+                    field: id
+          - name: unit_price
+            tests: [not_null]
+          - name: quantity
+            tests: [not_null]
+          - name: discount
+            tests: [not_null]
+          - name: status_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'order_details_status')
+                    field: id
+          - name: purchase_order_id
+          - name: inventory_id
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'inventory_transactions')
+                    field: id
+                  config:
+                    where: "inventory_id IS NOT NULL"
+
+      - name: order_details_status
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: status
+            tests: [not_null]
+
+      - name: products
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: product_name
+            tests: [not_null]
+          - name: supplier_ids
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'suppliers')
+                    field: id
+          - name: category
+          - name: product_code
+            tests: [not_null]
+          - name: standard_cost
+            tests: [not_null]
+          - name: list_price
+            tests: [not_null]
+          - name: reorder_level
+            tests: [not_null]
+          - name: discontinued
+            tests: [not_null]
+          - name: target_level
+            tests: [not_null]
+          - name: quantity_per_unit
+          - name: minimum_reorder_quantity
+          - name: attachments
+
+      - name: purchase_orders
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: supplier_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'suppliers')
+                    field: id
+          - name: created_by
+          - name: submitted_date
+          - name: creation_date
+          - name: status_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'purchase_order_status')
+                    field: id
+          - name: taxes
+            tests: [not_null]
+          - name: payment_type
+          - name: shipping_fee
+            tests: [not_null]
+          - name: payment_date
+          - name: payment_amount
+          - name: payment_method
+          - name: notes
+          - name: approved_by
+          - name: approved_date
+          - name: submitted_by
+
+      - name: purchase_order_details
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: purchase_order_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'purchase_orders')
+                    field: id
+          - name: product_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'products')
+                    field: id
+          - name: unit_cost
+            tests: [not_null]
+          - name: quantity
+            tests: [not_null]
+          - name: date_received
+          - name: posted_to_inventory
+          - name: inventory_id
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('raw_data', 'inventory_transactions')
+                    field: id
+                  config:
+                    where: "inventory_id IS NOT NULL"
+
+      - name: purchase_order_status
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: status
+            tests: [not_null]
+
+      - name: suppliers
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: company
+            tests: [not_null]
+          - name: last_name
+          - name: first_name
+          - name: email_address
+          - name: job_title
+
+      - name: shippers
+        columns:
+          - name: id
+            tests: [unique, not_null]
+          - name: company
+            tests: [not_null]
+          - name: last_name
+          - name: first_name
+          - name: address
+          - name: city
+          - name: state_province
+          - name: zip_postal_code
+          - name: country_region
+          - name: web_page
+          - name: notes
+          - name: attachments

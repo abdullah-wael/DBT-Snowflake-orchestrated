@@ -1,0 +1,1 @@
+select * from {{source('raw_data', 'orders_tax_status')}}

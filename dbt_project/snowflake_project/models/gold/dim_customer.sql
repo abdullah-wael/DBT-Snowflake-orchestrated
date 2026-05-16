@@ -1,0 +1,20 @@
+select 
+{{dbt_utils.generate_surrogate_key(['customer_id'])}} as customer_key,
+customer_id,
+company_name,
+last_name,
+first_name,
+job_title,
+business_phone,
+home_phone,
+mobile_phone,
+fax_number,
+address,
+city,
+state_province,
+zip_postal_code,
+country_region,
+web_page,
+notes,
+attachments
+from {{ ref('cleaned_customers') }}

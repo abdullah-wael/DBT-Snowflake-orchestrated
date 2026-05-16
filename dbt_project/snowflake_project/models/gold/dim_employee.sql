@@ -1,0 +1,21 @@
+select 
+{{dbt_utils.generate_surrogate_key(['employee_id'])}} as employee_key,
+employee_id,
+last_name,
+first_name, 
+address,
+city,
+state_province,
+zip_postal_code,
+country_region,
+home_phone,
+business_phone,
+mobile_phone,
+fax_number,
+email_address,
+job_title,
+company_name,
+web_page,
+notes,
+attachments
+from {{ ref('cleaned_employee') }}

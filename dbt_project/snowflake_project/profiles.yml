@@ -1,0 +1,16 @@
+snowflake_project:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: JAZTKIM-PQC71282
+      user: ABDO9
+      password: "Wa951@357abdullah" 
+      role: ACCOUNTADMIN
+      database: project_data
+      warehouse: COMPUTE_WH
+      schema: Raw
+      threads: 4
+      client_session_keep_alive: False
+
+
