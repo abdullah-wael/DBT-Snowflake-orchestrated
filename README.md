@@ -182,12 +182,10 @@ Each step uses `BashOperator` pointing to the dbt project mounted inside the Air
 ## 🚀 Getting Started
 
 ### 1. Clone the repo
-
-```bash
-git clone https://github.com/<your-username>/northwind-dbt-snowflake.git
-cd northwind-dbt-snowflake
+```bash 
+git clone https://github.com/abdullah-wael/DBT-Snowflake-orchestrated.git
+cd DBT-Snowflake-orchestrated
 ```
-
 ### 2. Configure dbt profile
 
 Create `~/.dbt/profiles.yml`:
