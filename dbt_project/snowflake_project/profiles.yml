@@ -3,9 +3,9 @@ snowflake_project:
   outputs:
     dev:
       type: snowflake
-      account: JAZTKIM-PQC71282
-      user: ABDO9
-      password: "Wa951@357abdullah" 
+      account: *********
+      user: A******9
+      password: "*************" 
       role: ACCOUNTADMIN
       database: project_data
       warehouse: COMPUTE_WH
